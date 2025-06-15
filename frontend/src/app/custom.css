@@ -1,0 +1,48 @@
+/* Custom styles for the idea theft detector app */
+
+.gradient-bg {
+    background: linear-gradient(135deg, #4f46e5, #7e22ce, #db2777);
+    min-height: 100vh;
+}
+
+.glass-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #6d28d9, #9d174d, #db2777);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+/* Progress bars */
+.progress-bar-container {
+    width: 100%;
+    height: 0.5rem;
+    background-color: #e5e7eb;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 1rem;
+}
+
+.progress-bar-success {
+    background-color: #10b981;
+}
+
+.progress-bar-warning {
+    background-color: #f59e0b;
+}
+
+.progress-bar-danger {
+    background-color: #ef4444;
+}
