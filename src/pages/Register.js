@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 
 export default function Register() {
   const [email, setEmail] = useState('');
@@ -27,50 +29,65 @@ export default function Register() {
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h2>নতুন একাউন্ট তৈরি করুন</h2>
-        {authError && <p className="auth-error">{authError}</p>}
-        
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label>ইমেইল:</label>
-            <input 
-              type="email" 
-              value={email} 
-              onChange={(e) => setEmail(e.target.value)} 
-              required 
-            />
+    <div className="auth-page">
+      {/* হেডার দেখানো হচ্ছে */}
+      <Header />
+      
+      <div className="auth-container">
+        <div className="auth-card">
+          <div className="auth-icon">
+            <img src="/lock-icon.svg" alt="লক আইকন" />
           </div>
           
-          <div className="form-group">
-            <label>পাসওয়ার্ড:</label>
-            <input 
-              type="password" 
-              value={password} 
-              onChange={(e) => setPassword(e.target.value)} 
-              required 
-            />
-          </div>
+          <h2>রেজিস্টার করুন</h2>
+          {authError && <p className="auth-error">{authError}</p>}
           
-          <div className="form-group">
-            <label>পাসওয়ার্ড নিশ্চিত করুন:</label>
-            <input 
-              type="password" 
-              value={confirmPassword} 
-              onChange={(e) => setConfirmPassword(e.target.value)} 
-              required 
-            />
-            {passwordError && <p className="form-error">{passwordError}</p>}
-          </div>
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label>ইমেইল</label>
+              <input 
+                type="email" 
+                value={email} 
+                onChange={(e) => setEmail(e.target.value)} 
+                placeholder="আপনার ইমেইল লিখুন"
+                required 
+              />
+            </div>
+            
+            <div className="form-group">
+              <label>পাসওয়ার্ড</label>
+              <input 
+                type="password" 
+                value={password} 
+                onChange={(e) => setPassword(e.target.value)} 
+                placeholder="পাসওয়ার্ড লিখুন"
+                required 
+              />
+            </div>
+            
+            <div className="form-group">
+              <label>পাসওয়ার্ড নিশ্চিত করুন</label>
+              <input 
+                type="password" 
+                value={confirmPassword} 
+                onChange={(e) => setConfirmPassword(e.target.value)} 
+                placeholder="পাসওয়ার্ড আবার লিখুন"
+                required 
+              />
+              {passwordError && <p className="form-error">{passwordError}</p>}
+            </div>
+            
+            <button type="submit" className="auth-button">রেজিস্টার করুন</button>
+          </form>
           
-          <button type="submit" className="auth-button">রেজিস্টার</button>
-        </form>
-        
-        <p className="auth-link">
-          ইতিমধ্যে একাউন্ট আছে? <Link to="/login">লগইন করুন</Link>
-        </p>
+          <p className="login-link">
+            <Link to="/login">লগইন করুন</Link>
+          </p>
+        </div>
       </div>
+      
+      {/* ফুটার দেখানো হচ্ছে */}
+      <Footer />
     </div>
   );
 }
