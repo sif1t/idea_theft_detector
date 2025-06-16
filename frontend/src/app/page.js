@@ -13,6 +13,23 @@ export default function Home() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState([]);
+  const [isMobileView, setIsMobileView] = useState(false);
+
+  // Check for mobile view
+  useEffect(() => {
+    const checkMobileView = () => {
+      setIsMobileView(window.innerWidth < 768);
+    };
+
+    // Set initial value
+    checkMobileView();
+
+    // Add event listener for window resize
+    window.addEventListener('resize', checkMobileView);
+
+    // Cleanup
+    return () => window.removeEventListener('resize', checkMobileView);
+  }, []);
 
   // Load history on first render
   useEffect(() => {
@@ -436,92 +453,103 @@ export default function Home() {
                   </div>
                 )}
 
-                <h3
-                  style={{
-                    marginTop: "1.5rem",
-                    fontSize: "1.125rem",
-                    fontWeight: "600",
-                    color: "var(--primary-color)",
-                    display: "flex",
-                    alignItems: "center",
-                  }}
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
+                {/* Google search results in a more compact format */}
+                <div style={{
+                  marginTop: "1.5rem",
+                  marginBottom: "1.5rem",
+                  background: "var(--background-color)",
+                  padding: "1rem",
+                  borderRadius: "0.375rem",
+                  border: "1px solid var(--card-border)",
+                }}>
+                  <h3
                     style={{
-                      height: "1.25rem",
-                      width: "1.25rem",
-                      marginRight: "0.5rem",
+                      fontSize: "1.125rem",
+                      fontWeight: "600",
+                      color: "var(--primary-color)",
+                      display: "flex",
+                      alignItems: "center",
+                      marginBottom: "0.75rem"
                     }}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                    />
-                  </svg>
-                  Google সার্চ থেকে পাওয়া শিরোনাম:
-                </h3>
-                <ul
-                  style={{
-                    listStyleType: "disc",
-                    listStylePosition: "inside",
-                    marginTop: "0.5rem",
-                    marginBottom: "1.5rem",
-                    background: "var(--background-color)",
-                    padding: "1rem",
-                    borderRadius: "0.375rem",
-                    border: "1px solid var(--card-border)",
-                    color: "var(--text-color)"
-                  }}
-                >
-                  {result.titles.map((title, index) => (
-                    <li
-                      key={index}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
                       style={{
-                        color: "#1f2937",
-                        marginTop: "0.5rem",
+                        height: "1.25rem",
+                        width: "1.25rem",
+                        marginRight: "0.5rem",
                       }}
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
                     >
-                      {title}
-                    </li>
-                  ))}
-                </ul>
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                      />
+                    </svg>
+                    Google সার্চ থেকে পাওয়া শিরোনাম:
+                  </h3>
+                  <div style={{
+                    display: "grid",
+                    gridTemplateColumns: isMobileView ? "1fr" : "repeat(2, 1fr)",
+                    gap: "0.75rem"
+                  }}>
+                    {result.titles.map((title, index) => (
+                      <div
+                        key={index}
+                        style={{
+                          color: "var(--text-color)",
+                          padding: "0.5rem",
+                          backgroundColor: "var(--card-bg)",
+                          borderRadius: "0.25rem",
+                          border: "1px solid var(--card-border)",
+                          fontSize: "0.9rem",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis"
+                        }}
+                      >
+                        • {title}
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
-                {/* Two-column layout for components */}
+                {/* Responsive grid layout with conditional columns */}
                 <div style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 500px), 1fr))",
+                  gridTemplateColumns: isMobileView ? "1fr" : "1fr 1fr",
                   gap: "1.5rem",
-                  marginBottom: "1.5rem"
+                  marginBottom: "1.5rem",
+                  width: "100%"
                 }}>
-                  {/* Column 1: Advanced Search */}
+                  {/* Advanced Search */}
                   <div>
                     <AdvancedSearch searchQuery={idea} />
                   </div>
 
-                  {/* Column 2: AI Suggestions */}
+                  {/* AI Suggestions */}
                   <div>
                     <AiSuggestions idea={idea} similarity={result.similarity} />
                   </div>
                 </div>
 
-                {/* Second row with two columns */}
+                {/* Second row with two more components */}
                 <div style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 500px), 1fr))",
-                  gap: "1.5rem"
+                  gridTemplateColumns: isMobileView ? "1fr" : "1fr 1fr",
+                  gap: "1.5rem",
+                  width: "100%"
                 }}>
-                  {/* Column 1: Global Idea Heatmap */}
+                  {/* Global Idea Heatmap */}
                   <div>
                     <GlobalIdeaHeatmap idea={idea} />
                   </div>
 
-                  {/* Column 2: Idea Certificate Generator */}
+                  {/* Idea Certificate Generator */}
                   <div>
                     <IdeaCertificateGenerator idea={idea} similarity={result.similarity} timestamp={new Date().toISOString()} />
                   </div>
