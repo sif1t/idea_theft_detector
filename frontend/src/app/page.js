@@ -7,6 +7,7 @@ import AdvancedSearch from "../components/AdvancedSearch";
 import AiSuggestions from "../components/AiSuggestions";
 import GlobalIdeaHeatmap from "../components/GlobalIdeaHeatmap";
 import IdeaCertificateGenerator from "../components/IdeaCertificateGenerator";
+import { useAuth } from "../context/AuthContext";
 
 export default function Home() {
   const [idea, setIdea] = useState("");
@@ -31,8 +32,13 @@ export default function Home() {
     return () => window.removeEventListener('resize', checkMobileView);
   }, []);
 
-  // Load history on first render
+  // Load history from localStorage or Firebase based on authentication status
+  const { currentUser } = useAuth();
+
+  // Load history on first render or when authentication state changes
   useEffect(() => {
+    // If user is logged in, we could fetch history from Firebase
+    // For this implementation, we'll still use localStorage but could be extended
     const savedHistory = localStorage.getItem('ideaHistory');
     if (savedHistory) {
       try {
@@ -42,7 +48,7 @@ export default function Home() {
         setHistory([]);
       }
     }
-  }, []);
+  }, [currentUser]);
 
   // Save idea to history when result is received
   useEffect(() => {
@@ -510,7 +516,7 @@ export default function Home() {
                           whiteSpace: "nowrap",
                           overflow: "hidden",
                           textOverflow: "ellipsis",
-                
+
                         }}
                       >
                         • {title}

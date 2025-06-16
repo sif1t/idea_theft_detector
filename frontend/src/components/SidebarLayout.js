@@ -3,10 +3,25 @@
 import React, { useState, useEffect } from 'react';
 import History from './History';
 import DarkModeToggle from './DarkModeToggle';
+import { useAuth } from '../context/AuthContext';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function SidebarLayout({ children, history, setHistory, onSelectIdea }) {
     const [isSidebarOpen, setSidebarOpen] = useState(true);
     const [isMobile, setIsMobile] = useState(false);
+    const { currentUser, logout } = useAuth();
+    const router = useRouter();
+
+    // Handle logout
+    const handleLogout = async () => {
+        try {
+            await logout();
+            router.push('/login');
+        } catch (error) {
+            console.error("Failed to log out", error);
+        }
+    };
 
     // Check if we're on mobile
     useEffect(() => {
@@ -95,9 +110,150 @@ export default function SidebarLayout({ children, history, setHistory, onSelectI
                             opacity: isSidebarOpen ? 1 : 0,
                             transition: 'opacity 0.2s ease'
                         }}>
-                            আইডিয়া ইতিহাস
-                        </h2>
+                            আইডিয়া ইতিহাস                        </h2>
                         <DarkModeToggle />
+                    </div>
+
+                    {/* User Authentication Section */}
+                    <div style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '0.5rem',
+                        padding: '0.5rem',
+                        borderRadius: '0.375rem',
+                        background: 'var(--background-color)',
+                        border: '1px solid var(--card-border)'
+                    }}>
+                        {currentUser ? (
+                            <div>
+                                <div style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '0.5rem',
+                                    marginBottom: '0.5rem'
+                                }}>
+                                    <div style={{
+                                        width: '2rem',
+                                        height: '2rem',
+                                        borderRadius: '50%',
+                                        backgroundColor: 'var(--primary-color)',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        color: 'white',
+                                        fontWeight: 'bold'
+                                    }}>
+                                        {currentUser.displayName ? currentUser.displayName.charAt(0).toUpperCase() : currentUser.email.charAt(0).toUpperCase()}
+                                    </div>
+                                    <div style={{ overflow: 'hidden' }}>
+                                        <p style={{
+                                            margin: 0,
+                                            fontWeight: '500',
+                                            color: 'var(--text-color)',
+                                            whiteSpace: 'nowrap',
+                                            overflow: 'hidden',
+                                            textOverflow: 'ellipsis'
+                                        }}>
+                                            {currentUser.displayName || 'User'}
+                                        </p>
+                                        <p style={{
+                                            margin: 0,
+                                            fontSize: '0.75rem',
+                                            color: 'var(--text-light)',
+                                            whiteSpace: 'nowrap',
+                                            overflow: 'hidden',
+                                            textOverflow: 'ellipsis'
+                                        }}>
+                                            {currentUser.email}
+                                        </p>
+                                    </div>
+                                </div>                                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                    <Link
+                                        href="/profile"
+                                        style={{
+                                            flex: 1,
+                                            padding: '0.5rem',
+                                            background: 'var(--primary-color)',
+                                            border: 'none',
+                                            borderRadius: '0.25rem',
+                                            color: 'white',
+                                            textDecoration: 'none',
+                                            textAlign: 'center',
+                                            fontSize: '0.875rem',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            gap: '0.5rem',
+                                        }}
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                        প্রোফাইল
+                                    </Link>
+                                    <button
+                                        onClick={handleLogout}
+                                        style={{
+                                            flex: 1,
+                                            padding: '0.5rem',
+                                            background: 'transparent',
+                                            border: '1px solid var(--card-border)',
+                                            borderRadius: '0.25rem',
+                                            color: 'var(--text-color)',
+                                            cursor: 'pointer',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            gap: '0.5rem',
+                                            fontSize: '0.875rem'
+                                        }}
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                            <polyline points="16 17 21 12 16 7"></polyline>
+                                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                                        </svg>
+                                        লগআউট
+                                    </button>
+                                </div>
+                            </div>
+                        ) : (
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                                <Link
+                                    href="/login"
+                                    style={{
+                                        padding: '0.5rem',
+                                        background: 'var(--primary-color)',
+                                        border: 'none',
+                                        borderRadius: '0.25rem',
+                                        color: 'white',
+                                        textDecoration: 'none',
+                                        textAlign: 'center',
+                                        fontSize: '0.875rem',
+                                        fontWeight: '500'
+                                    }}
+                                >
+                                    লগইন করুন
+                                </Link>
+                                <Link
+                                    href="/register"
+                                    style={{
+                                        padding: '0.5rem',
+                                        background: 'transparent',
+                                        border: '1px solid var(--primary-color)',
+                                        borderRadius: '0.25rem',
+                                        color: 'var(--primary-color)',
+                                        textDecoration: 'none',
+                                        textAlign: 'center',
+                                        fontSize: '0.875rem',
+                                        fontWeight: '500'
+                                    }}
+                                >
+                                    রেজিস্টার করুন
+                                </Link>
+                            </div>
+                        )}
                     </div>
                     <button
                         onClick={() => {
