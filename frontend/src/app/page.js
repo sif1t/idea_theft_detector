@@ -509,7 +509,8 @@ export default function Home() {
                           fontSize: "0.9rem",
                           whiteSpace: "nowrap",
                           overflow: "hidden",
-                          textOverflow: "ellipsis"
+                          textOverflow: "ellipsis",
+                
                         }}
                       >
                         • {title}
