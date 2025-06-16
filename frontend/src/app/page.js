@@ -493,18 +493,45 @@ export default function Home() {
                 </ul>
 
                 {/* Two-column layout for components */}
-                <div style={{ 
-                  display: "grid", 
-                  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 500px), 1fr))", 
+                <div style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 500px), 1fr))",
                   gap: "1.5rem",
-                  marginBottom: "1.5rem" 
+                  marginBottom: "1.5rem"
                 }}>
                   {/* Column 1: Advanced Search */}
                   <div>
                     <AdvancedSearch searchQuery={idea} />
                   </div>
-                  
+
                   {/* Column 2: AI Suggestions */}
                   <div>
                     <AiSuggestions idea={idea} similarity={result.similarity} />
-        
+                  </div>
+                </div>
+
+                {/* Second row with two columns */}
+                <div style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 500px), 1fr))",
+                  gap: "1.5rem"
+                }}>
+                  {/* Column 1: Global Idea Heatmap */}
+                  <div>
+                    <GlobalIdeaHeatmap idea={idea} />
+                  </div>
+
+                  {/* Column 2: Idea Certificate Generator */}
+                  <div>
+                    <IdeaCertificateGenerator idea={idea} similarity={result.similarity} timestamp={new Date().toISOString()} />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </main>
+        <Footer />
+      </div>
+    </SidebarLayout>
+  );
+}
