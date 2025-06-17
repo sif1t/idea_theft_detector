@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '../context/AuthContext';
+import { Anta } from 'next/font/google';
 
 export default function Login() {
     const [email, setEmail] = useState('');
